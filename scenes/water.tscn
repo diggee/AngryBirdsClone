@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://bkko0mri68ss8"]
+
+[ext_resource type="Texture2D" uid="uid://b0flb6r4vj6e8" path="res://assets/scene/waterTop_high.png" id="1_bdk6y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s3811"]
+size = Vector2(1945, 61)
+
+[node name="Water" type="Area2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("1_bdk6y")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1920, 100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(962.5, 20.5)
+shape = SubResource("RectangleShape2D_s3811")

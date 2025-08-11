@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3 uid="uid://bh3aaxq27cbmw"]
+
+[ext_resource type="Texture2D" uid="uid://bark2qi3hovl3" path="res://assets/scene/colored_castle.png" id="1_548ah"]
+[ext_resource type="Script" uid="uid://cqr0t4rasrdjg" path="res://scenes/level_base.gd" id="1_osu2p"]
+[ext_resource type="PackedScene" uid="uid://bkko0mri68ss8" path="res://scenes/water.tscn" id="3_bkdr1"]
+[ext_resource type="AudioStream" uid="uid://6ifrtwud26gw" path="res://assets/audio/splash.ogg" id="4_58o6h"]
+[ext_resource type="PackedScene" uid="uid://buwi4c6s2nb4g" path="res://scenes/cup.tscn" id="5_8rhjg"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_osu2p"]
+texture = ExtResource("1_548ah")
+
+[node name="LevelBase" type="Node2D"]
+script = ExtResource("1_osu2p")
+
+[node name="Panel" type="Panel" parent="."]
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxTexture_osu2p")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(169, 464)
+
+[node name="Water" parent="." instance=ExtResource("3_bkdr1")]
+position = Vector2(0, 1003)
+
+[node name="WaterSplash" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_58o6h")
+
+[node name="Cup" parent="." instance=ExtResource("5_8rhjg")]
+position = Vector2(1129, 406)
+
+[node name="Cup2" parent="." instance=ExtResource("5_8rhjg")]
+position = Vector2(1564, 278)
+
+[node name="Cup3" parent="." instance=ExtResource("5_8rhjg")]
+position = Vector2(1458, 868)
+
+[node name="Cup4" parent="." instance=ExtResource("5_8rhjg")]
+position = Vector2(942, 887)
+
+[node name="Cup5" parent="." instance=ExtResource("5_8rhjg")]
+position = Vector2(1593, 663)
